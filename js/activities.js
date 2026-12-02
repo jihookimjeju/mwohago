@@ -977,7 +977,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'knit', emoji: '🧶', title: '뜨개 키링 같이 뜨기',
+    id: 'knit', emoji: '🧶', title: '뜨개 키링 같이 뜨기', from: 'trend',
     line: '코바늘 하나로 작은 키링이나 수세미를.',
     place: 'any', weather: ALL, cost: 1, time: ['half', 'night'],
     mood: ['calm'], with: ['people', 'doll'], group: ['solo', 'two', 'many'],
@@ -989,7 +989,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'bead-ring', emoji: '💍', title: '비즈 반지 만들기',
+    id: 'bead-ring', emoji: '💍', title: '비즈 반지 만들기', from: 'trend',
     line: '서로의 손가락에 맞춰 엮는 비즈 반지.',
     place: 'home', weather: ALL, cost: 1, time: ['short', 'night'],
     mood: ['calm', 'silly'], with: ['people', 'doll'], group: ['two', 'many'],
@@ -1001,7 +1001,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'pilsa', emoji: '✒️', title: '필사 데이트',
+    id: 'pilsa', emoji: '✒️', title: '필사 데이트', from: 'trend',
     line: '같은 책을 한 쪽씩 손으로 옮겨 적기.',
     place: 'any', weather: ALL, cost: 0, time: ['short'],
     mood: ['calm'], with: ['people'], group: ['solo', 'two'],
@@ -1013,7 +1013,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'cup-paint', emoji: '☕', title: '머그컵 그림 그리기',
+    id: 'cup-paint', emoji: '☕', title: '머그컵 그림 그리기', from: 'trend',
     line: '공방에서 서로의 컵을 그려 주기.',
     place: 'out', weather: ALL, cost: 3, time: ['half'],
     mood: ['calm', 'silly'], with: ['people'], group: ['two', 'many'],
@@ -1025,7 +1025,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'puzzle', emoji: '🧩', title: '1000피스 퍼즐',
+    id: 'puzzle', emoji: '🧩', title: '1000피스 퍼즐', from: 'trend',
     line: '말없이 집중했다가 한 조각 찾을 때마다 환호!',
     place: 'home', weather: ALL, cost: 1, time: ['night', 'day'],
     mood: ['calm'], with: ['people'], group: ['two', 'many'],
@@ -1037,7 +1037,7 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: 'ornament', emoji: '🎄', title: '크리스마스 장식 만들기',
+    id: 'ornament', emoji: '🎄', title: '크리스마스 장식 만들기', from: 'trend',
     line: '솔방울, 펠트, 리본으로 12월 장식 만들기.',
     place: 'any', weather: ALL, cost: 1, time: ['short', 'night'],
     mood: ['calm', 'silly'], with: ['people', 'pet', 'plant', 'doll'], group: ['solo', 'two', 'many'],

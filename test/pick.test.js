@@ -95,6 +95,10 @@ test('누구랑 칸 하나하나에 놀거리가 충분하다(5개 이상)', () 
   }
 });
 
+test('이달의 유행 놀이가 5개 이상 표시되어 있다', () => {
+  assert.ok(ACTIVITIES.filter((a) => a.from === 'trend').length >= 5);
+});
+
 test('날씨 칸마다 놀거리가 있다', () => {
   const weather = FIELDS.find((f) => f.key === 'weather').choices.filter((c) => c.value);
   for (const c of weather) {
