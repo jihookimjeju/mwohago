@@ -9,7 +9,7 @@ export const WHO = [
   { label: '성별 없음 🌈', value: 'any', who: 'people' },
   { label: '반려동물 🐶', value: 'pet', who: 'pet' },
   { label: '반려식물 🪴', value: 'plant', who: 'plant' },
-  { label: '캐릭터 🧸', value: 'doll', who: 'doll' },
+  { label: '애착 인형 🧸', value: 'doll', who: 'doll' },
 ];
 
 export const FIELDS = [

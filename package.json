@@ -2,7 +2,7 @@
   "name": "mwohago",
   "private": true,
   "type": "module",
-  "description": "아 뭐 하고 놀지? — 휴대폰 없이 노는 아날로그 데이트 룰렛",
+  "description": "아 뭐 하고 놀지? — 휴대폰은 가방에 넣고 노는 아날로그 데이트 룰렛",
   "scripts": {
     "test": "node --test test/",
     "start": "python -m http.server 3200"

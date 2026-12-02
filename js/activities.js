@@ -6,7 +6,7 @@
 // cost    : 0 공짜 · 1 1만원 안팎 · 2 3만원 안팎 · 3 그 이상
 // time    : short 1~2시간 · half 반나절 · day 하루 종일 · night 저녁·밤
 // mood    : calm 차분 · active 활발 · talk 수다 · silly 엉뚱
-// with    : people 사람 · pet 반려동물 · plant 반려식물 · doll 캐릭터·인형
+// with    : people 사람 · pet 반려동물 · plant 반려식물 · doll 애착 인형(치이카와 인형처럼 데리고 다니는 인형)
 // group   : solo 혼자(+반려) · two 둘이서 · many 여럿이
 // from    : 'tip' 듀더지가 직접 해 본 데이트 · 'trend' 이달의 유행 놀이
 
@@ -42,7 +42,7 @@ export const ACTIVITIES = [
       '너무 좋은 순간엔 "타임!"을 외치고, 왜 멈추고 싶은지 말해요.',
       '마지막엔 오늘의 페이지를 꾸며요. 멈추고 싶던 순간, 오늘의 bgm, 인생의 몇 페이지쯤일지.',
     ],
-    rule: '휴대폰은 알람용으로만. 화면은 엎어 두기.',
+    rule: '휴대폰은 알람과 사진용으로만. 평소엔 화면을 엎어 두기.',
   },
   {
     id: 'on-off', emoji: '💡', title: '우리의 온 · 오프', from: 'tip',
@@ -619,7 +619,7 @@ export const ACTIVITIES = [
       '불가마에서 누가 오래 버티나 대결!',
       '식혜와 계란을 먹으며 뒹굴뒹굴 수다.',
     ],
-    rule: '휴대폰은 사물함에 두고 들어가기.',
+    rule: '휴대폰은 사물함에! 기념사진은 들어가기 전이나 나와서.',
   },
   {
     id: 'old-album', emoji: '📸', title: '어릴 적 앨범 보기',
@@ -764,7 +764,7 @@ export const ACTIVITIES = [
       '도착한 곳에서는 역 앞 안내판만 보고 움직여요.',
       '돌아오는 기차에서 오늘을 한 장 그림일기로.',
     ],
-    rule: '표는 창구에서! 돌아오는 시간만 확인하고 휴대폰은 넣어 두기.',
+    rule: '표는 창구에서! 돌아오는 시간 확인과 사진 찍을 때만 꺼내기.',
   },
   {
     id: 'bake', emoji: '🍪', title: '쿠키 같이 굽기',
@@ -839,7 +839,7 @@ export const ACTIVITIES = [
     ],
   },
 
-  // ── 반려동물 · 반려식물 · 캐릭터와 함께 놀거리 더 ─────────
+  // ── 반려동물 · 반려식물 · 애착 인형과 함께 놀거리 더 ─────────
   {
     id: 'nosework', emoji: '🦴', title: '노즈워크 담요 만들기',
     line: '헌 옷을 묶어 우리 강아지 간식 찾기 놀이판을.',
@@ -866,7 +866,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'puppet-show', emoji: '🎪', title: '인형극 공연',
-    line: '캐릭터 인형이 주인공인 5분짜리 연극.',
+    line: '애착 인형이 주인공인 5분짜리 연극.',
     place: 'home', weather: ALL, cost: 0, time: ['short', 'night'],
     mood: ['silly'], with: ['doll', 'people'], group: ['solo', 'two', 'many'],
     prep: ['인형', '상자로 만든 무대'],
@@ -877,7 +877,7 @@ export const ACTIVITIES = [
     ],
   },
 
-  // ── 반려동물 · 반려식물 · 캐릭터와 함께 ───────────────
+  // ── 반려동물 · 반려식물 · 애착 인형과 함께 ───────────────
   {
     id: 'sniff-walk', emoji: '🐾', title: '냄새 따라 산책',
     line: '오늘은 우리 강아지가 가고 싶은 대로 따라가기.',
@@ -940,7 +940,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'doll-passport', emoji: '🧸', title: '인형 여권 여행',
-    line: '캐릭터 인형이 주인공! 가는 곳마다 여권 도장.',
+    line: '애착 인형이 주인공! 가는 곳마다 여권 도장.',
     place: 'out', weather: ALL, cost: 0, time: ['half', 'day'],
     mood: ['silly', 'calm'], with: ['doll'], group: ['solo', 'two'],
     prep: ['인형', '종이로 접은 미니 여권', '도장 대신 스티커'],
@@ -952,7 +952,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'doll-clothes', emoji: '🧵', title: '인형 옷 만들기',
-    line: '안 입는 양말과 천 조각으로 캐릭터에게 새 옷을.',
+    line: '안 입는 양말과 천 조각으로 애착 인형에게 새 옷을.',
     place: 'home', weather: ALL, cost: 1, time: ['short', 'half', 'night'],
     mood: ['calm'], with: ['doll', 'people'], group: ['solo', 'two', 'many'],
     prep: ['안 신는 양말', '천 조각', '바늘과 실'],

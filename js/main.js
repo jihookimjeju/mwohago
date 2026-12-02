@@ -22,7 +22,7 @@ function h(tag, props = {}, ...children) {
 const RELAX_LABEL = {
   mood: '성격', time: '시간', cost: '비용', group: '인원', place: '집콕/바깥', weather: '날씨',
 };
-const WHO_TAG = { ww: '여여 데이트', mm: '남남 데이트', wm: '여남 데이트', any: '둘이 데이트', pet: '반려동물과', plant: '반려식물과', doll: '캐릭터와' };
+const WHO_TAG = { ww: '여여 데이트', mm: '남남 데이트', wm: '여남 데이트', any: '둘이 데이트', pet: '반려동물과', plant: '반려식물과', doll: '애착 인형과' };
 
 // ── 고르기 칸 만들기 ──────────────────────────────
 
@@ -82,7 +82,7 @@ function ticket(act, stepTitle, whoValue) {
     h('ul', {}, act.prep.map((p) => h('li', { text: p }))),
     h('h4', { text: '이렇게 놀아요' }),
     h('ol', {}, act.steps.map((s) => h('li', { text: s }))),
-    h('p', { class: 'ticket__rule', text: `📵 ${act.rule ?? '휴대폰은 가방 속에! 사진은 마지막에 한 장만.'}` }));
+    h('p', { class: 'ticket__rule', text: `🎒 ${act.rule ?? '휴대폰은 가방 속에! 사진 찍을 때만 꺼내요.'}` }));
 }
 
 function showResult({ picks, relaxed, whoValue, course }) {

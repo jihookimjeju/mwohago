@@ -10,6 +10,8 @@
   --ink: #1a1a1a;
   --paper: #fffaf0;
   --white: #ffffff;
+  --bg: #fdf3e6;
+  --bg-dot: rgba(255, 79, 163, 0.16);
 
   --line: 3px solid var(--ink);
   --shadow: 6px 6px 0 var(--ink);
@@ -46,10 +48,10 @@ body {
   word-break: keep-all;
   font-size: 17px;
   line-height: 1.55;
-  background-color: var(--white);
-  /* 핑크 체크무늬 — 키치함의 바탕 */
-  background-image: repeating-conic-gradient(var(--pink-soft) 0 25%, var(--white) 0 50%);
-  background-size: 48px 48px;
+  /* 바탕은 따뜻한 미색에 옅은 물방울 점. 체크무늬는 눈이 아파서 대비를 확 낮췄어요. */
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 2px, transparent 2.5px);
+  background-size: 28px 28px;
 }
 
 a { color: inherit; }
