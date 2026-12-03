@@ -7,9 +7,10 @@ export const WHO = [
   { label: '남남 👬', value: 'mm', who: 'people' },
   { label: '여남 👫', value: 'wm', who: 'people' },
   { label: '성별 없음 🌈', value: 'any', who: 'people' },
-  { label: '반려동물 🐶', value: 'pet', who: 'pet' },
-  { label: '반려식물 🪴', value: 'plant', who: 'plant' },
-  { label: '애착 인형 🧸', value: 'doll', who: 'doll' },
+  // 반려 친구와 함께일 때는 결과 위에 챙길 것 한 줄(tip)을 보여 줘요.
+  { label: '반려동물 🐶', value: 'pet', who: 'pet', tip: '🐶 반려동물과 함께라면: 물·간식·배변 봉투를 챙기고, 지쳐 보이면 바로 쉬어요.' },
+  { label: '반려식물 🪴', value: 'plant', who: 'plant', tip: '🪴 반려식물과 함께라면: 들고 다닐 수 있는 작은 화분으로, 볕 좋은 자리에 앉혀 줘요.' },
+  { label: '애착 인형 🧸', value: 'doll', who: 'doll', tip: '🧸 애착 인형과 함께라면: 가방에 인형 자리를 만들고, 기념사진은 인형이 주인공!' },
 ];
 
 export const FIELDS = [
@@ -17,7 +18,7 @@ export const FIELDS = [
     key: 'group', title: '몇 명이서?',
     choices: [
       { label: '상관없음', value: null },
-      { label: '나 혼자(+친구)', value: 'solo' },
+      { label: '혼자 (+반려·인형)', value: 'solo' },
       { label: '둘이서', value: 'two' },
       { label: '여럿이', value: 'many' },
     ],

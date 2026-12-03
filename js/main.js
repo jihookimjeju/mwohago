@@ -3,6 +3,7 @@ import { ACTIVITIES, TIP_SOURCE, TREND_MONTH } from './activities.js';
 import { WHO, FIELDS, COST_LABEL, TIME_LABEL, PLACE_LABEL } from './options.js';
 import { findCandidates, sample, coursePool, COURSE_STEPS } from './pick.js';
 import { createWheel } from './wheel.js';
+import { pickTwist } from './twists.js';
 import { loadStamps, saveStamps } from './stamps.js';
 
 const $ = (id) => document.getElementById(id);
@@ -65,7 +66,26 @@ function randomizeChoices() {
 
 // ── 결과 카드 ────────────────────────────────────
 
-function ticket(act, stepTitle, whoValue) {
+// 곁들이 미션 상자. '다른 미션' 을 누르면 방금 것만 빼고 다시 뽑아요.
+function twistBox(act, filters) {
+  const shown = [];
+  const text = h('p', { class: 'twist__text' });
+  const box = h('div', { class: 'twist' },
+    h('span', { class: 'twist__label', text: '+ 곁들이 미션' }), text);
+  const reroll = () => {
+    const t = pickTwist(act, filters, Math.random, shown);
+    if (!t) { box.hidden = true; return; }
+    shown.push(t.id);
+    text.textContent = `${t.emoji} ${t.text}`;
+  };
+  const again = h('button', { type: 'button', class: 'twist__again', text: '다른 미션 🔄' });
+  again.addEventListener('click', reroll);
+  box.append(again);
+  reroll();
+  return box;
+}
+
+function ticket(act, stepTitle, whoValue, filters) {
   return h('article', { class: 'ticket' },
     stepTitle ? h('span', { class: 'ticket__step', text: stepTitle }) : null,
     h('span', { class: 'ticket__emoji', 'aria-hidden': 'true', text: act.emoji }),
@@ -82,16 +102,19 @@ function ticket(act, stepTitle, whoValue) {
     h('ul', {}, act.prep.map((p) => h('li', { text: p }))),
     h('h4', { text: '이렇게 놀아요' }),
     h('ol', {}, act.steps.map((s) => h('li', { text: s }))),
+    twistBox(act, filters),
     h('p', { class: 'ticket__rule', text: `🎒 ${act.rule ?? '휴대폰은 가방 속에! 사진 찍을 때만 꺼내요.'}` }));
 }
 
-function showResult({ picks, relaxed, whoValue, course }) {
+function showResult({ picks, relaxed, whoValue, filters, course }) {
   const box = $('result');
   box.replaceChildren();
   if (relaxed.length > 0) {
     box.append(h('p', { class: 'notice', text: `딱 맞는 놀이가 없어서 ${relaxed.map((k) => RELAX_LABEL[k]).join(', ')} 조건을 살짝 풀었어요.` }));
   }
-  picks.forEach((act, i) => box.append(ticket(act, course ? `${i + 1}. ${COURSE_STEPS[i].title}` : null, whoValue)));
+  const companion = WHO.find((w) => w.value === whoValue)?.tip;
+  if (companion) box.append(h('p', { class: 'notice', text: companion }));
+  picks.forEach((act, i) => box.append(ticket(act, course ? `${i + 1}. ${COURSE_STEPS[i].title}` : null, whoValue, filters)));
 
   const keep = h('button', { type: 'button', class: 'btn btn--lime', text: '이걸로 결정! 도장 쾅 ♥' });
   keep.addEventListener('click', () => {
@@ -115,8 +138,9 @@ async function spinOnce(pool) {
   const items = sample(pool, 8);
   const index = Math.floor(Math.random() * items.length);
   wheel.draw(items);
-  // 그린 직후 바로 돌리면 전환이 건너뛰어지는 브라우저가 있어 한 박자 쉬어요.
-  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // 그린 직후 바로 돌리면 회전 애니메이션이 건너뛰어질 수 있어 위치를 한 번 읽어 확정해요.
+  // (requestAnimationFrame 을 기다리면 창이 가려져 있을 때 룰렛이 멈춰서 쓰지 않아요)
+  $('wheel').getBoundingClientRect();
   await wheel.spin(index, items.length);
   return items[index];
 }
@@ -140,15 +164,20 @@ async function run() {
   try {
     if (mode === 'course') {
       for (let i = 0; i < COURSE_STEPS.length; i++) {
+        // 후보가 3개보다 적으면 남은 만큼만 코스로 짜요. (빈 룰렛을 돌리지 않게)
+        const pool = coursePool(items, i, picks.map((p) => p.id));
+        if (pool.length === 0) break;
         hint.textContent = `코스 ${i + 1}/3 · ${COURSE_STEPS[i].title} 뽑는 중…`;
-        picks.push(await spinOnce(coursePool(items, i, picks.map((p) => p.id))));
+        picks.push(await spinOnce(pool));
       }
     } else {
       hint.textContent = `후보 ${items.length}개 중에서 빙글빙글…`;
       picks.push(await spinOnce(items));
     }
-    hint.textContent = mode === 'course' ? '코스 완성! 🎉' : `오늘은 ${picks[0].title}! 🎉`;
-    showResult({ picks, relaxed, whoValue, course: mode === 'course' });
+    if (mode !== 'course') hint.textContent = `오늘은 ${picks[0].title}! 🎉`;
+    else if (picks.length < COURSE_STEPS.length) hint.textContent = `맞는 놀이가 적어 ${picks.length}단계 코스로 짰어요! 🎉`;
+    else hint.textContent = '코스 완성! 🎉';
+    showResult({ picks, relaxed, whoValue, filters, course: mode === 'course' });
     $('result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } finally {
     spinning = false;

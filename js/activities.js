@@ -254,7 +254,7 @@ export const ACTIVITIES = [
     steps: [
       '각자 편지를 써 와요. 쓰는 건 미리, 읽는 건 그 자리에서.',
       '서로의 편지를 상대가 소리 내어 읽어 줘요.',
-      '반려식물이나 인형도 데려가서 함께 볕을 쬐어요.',
+      '다 읽은 편지는 가방에 넣어 두고, 집에 가서 한 번 더 읽어요.',
     ],
   },
   {
@@ -839,12 +839,206 @@ export const ACTIVITIES = [
     ],
   },
 
+  // ── 후지의 아이디어 뱅크에서 ───────────────────────────
+  {
+    id: 'vitamin-d', emoji: '☀️', title: '빛을 찾아서 비타민 D', from: 'tip',
+    line: '맑은 날 번개로! 빛이 예쁜 곳을 찾아 사진 찍으며 산책.',
+    place: 'out', weather: ['sun', 'snow'], cost: 0, time: ['short', 'half'],
+    mood: ['calm', 'active'], with: ['people', 'pet', 'doll'], group: ['two', 'many'],
+    prep: ['편한 신발', '선글라스'],
+    steps: [
+      '해가 쨍한 날, 그날 바로 만나요.',
+      '나뭇잎 사이 빛, 창에 비친 빛, 그림자 놀이… 빛이 예쁜 곳을 찾아다녀요.',
+      '찾을 때마다 사진 한 장! 마지막에 오늘의 베스트 빛을 골라요.',
+    ],
+  },
+  {
+    id: 'cartoon-food', emoji: '🍙', title: '만화 속 음식 만들어 나눠 먹기', from: 'tip',
+    line: '좋아하는 만화·캐릭터에 나오는 음식을 따라 만들기.',
+    place: 'home', weather: ALL, cost: 2, time: ['half', 'night'],
+    mood: ['silly', 'talk'], with: ['people', 'doll'], group: ['two', 'many'],
+    prep: ['만화 속 음식 재료', '앞치마'],
+    steps: [
+      '각자 좋아하는 만화 속 음식을 하나씩 골라요. 주먹밥, 푸딩, 오므라이스…',
+      '같이 만들어서 나눠 먹어요.',
+      '그 캐릭터가 된 것처럼 캐릭터 말투로 자기 자랑 한마디!',
+    ],
+  },
+  {
+    id: 'random-song', emoji: '🎧', title: '랜덤 노래 데이트', from: 'tip',
+    line: '오프닝 곡으로 시작해 엔딩 곡으로 끝나는 하루.',
+    place: 'any', weather: ALL, cost: 1, time: ['half', 'night'],
+    mood: ['silly', 'active'], with: ['people'], group: ['two', 'many'],
+    prep: ['노래 제목 쪽지 한 줌', '작은 스피커'],
+    steps: [
+      '오늘의 오프닝 곡과 엔딩 곡을 정해요.',
+      '쪽지에서 노래를 뽑고, 가사에 나오는 음식이나 장소로 가요.',
+      '중간에 한 번 더 뽑은 노래엔 랜덤 춤 30초!',
+    ],
+  },
+  {
+    id: 'cloud-catch', emoji: '🌥️', title: '뜬구름 잡기', from: 'tip',
+    line: '"만약 정말 이뤄진다면?" 허무맹랑한 꿈을 진지하게.',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'night'],
+    mood: ['talk', 'silly'], with: ['people'], group: ['two', 'many'],
+    prep: ['종이', '펜'],
+    steps: [
+      '각자 뜬구름 같은 꿈을 적어요. 세계적인 스타 되기, 우주 가기…',
+      '서로를 그 꿈을 이룬 사람이라 치고 상상 인터뷰를 해요.',
+      '그 꿈에 닿는 사다리 첫 칸을 하나씩 정해요. 아주 작아도 좋아요.',
+    ],
+  },
+  {
+    id: 'unsaid-words', emoji: '🗨️', title: '미처 하지 못한 말', from: 'tip',
+    line: '"사실 그때 그런 뜻이 아니었어" — 지난번 대화 이어 가기.',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'night'],
+    mood: ['talk', 'calm'], with: ['people'], group: ['two', 'many'],
+    prep: ['지난 만남을 떠올릴 시간'],
+    steps: [
+      '지난 만남에서 하고 싶었는데 못 한 말을 하나씩 준비해 와요.',
+      '"집에 와서 생각해 보니…"로 시작해 이야기해요.',
+      '오늘도 못 한 말이 생기면 다음 만남으로 넘겨요.',
+    ],
+  },
+  {
+    id: 'jellyfish-talk', emoji: '🪼', title: '해파리 데이트', from: 'tip',
+    line: '머릿속이 투명하게 다 보이는 날. 거짓말 금지!',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'night'],
+    mood: ['talk'], with: ['people'], group: ['two', 'many'],
+    prep: ['솔직해질 용기'],
+    steps: [
+      '오늘 하루는 진실만 말하기로 약속해요.',
+      '"요즘 나 어때?", "솔직히 그때 서운했어?" 같은 질문을 주고받아요.',
+      '대답하기 어려우면 "패스" 한 번만 쓸 수 있어요.',
+    ],
+  },
+  {
+    id: 'payphone', emoji: '☎️', title: '공중전화 15초', from: 'tip',
+    line: '공중전화를 찾아 15초 안에 하고 싶은 말 빨리 하기.',
+    place: 'out', weather: ALL, cost: 0, time: ['short'],
+    mood: ['silly', 'talk'], with: ['people'], group: ['two'],
+    prep: ['동전 몇 개', '상대 번호 외워 두기'],
+    steps: [
+      '동네에 남아 있는 공중전화를 찾아 나서요.',
+      '한 사람은 조금 떨어져 있고, 공중전화로 전화를 걸어요.',
+      '15초 안에 하고 싶은 말을 쏟아 내고 끊기! 역할 바꿔 한 번 더.',
+    ],
+  },
+  {
+    id: 'heard-words', emoji: '👂', title: '지나가며 들은 말 모음집', from: 'tip',
+    line: '"양파가 아니라 도라지가 맵네" 같은 말을 수집해요.',
+    place: 'out', weather: ALL, cost: 0, time: ['short', 'half'],
+    mood: ['calm', 'silly'], with: ['people'], group: ['two', 'many'],
+    prep: ['작은 수첩'],
+    steps: [
+      '시장, 공원, 버스처럼 사람 많은 곳을 걸어요.',
+      '귀에 꽂힌 웃기거나 아름다운 말을 수첩에 적어요. (엿듣기 말고 들리는 것만!)',
+      '모은 말로 짧은 시나 이야기를 지어요.',
+    ],
+  },
+  {
+    id: 'cops-robbers', emoji: '🚨', title: '도망치자! 경찰과 도둑', from: 'tip',
+    line: '어릴 적 경도 한 판, 그리고 "무엇에서 도망치고 싶어?"',
+    place: 'out', weather: MILD, cost: 0, time: ['short', 'half'],
+    mood: ['active', 'silly', 'talk'], with: ['people'], group: ['two', 'many'],
+    prep: ['운동화', '감옥으로 정할 벤치'],
+    steps: [
+      '공원에서 범위를 정하고 경찰과 도둑을 해요.',
+      '잡히면 감옥 벤치에서 "요즘 도망치고 싶은 것" 하나 말하기.',
+      '끝나고 숨 고르며 진짜 도망치고 싶은 것 이야기를 이어 가요.',
+    ],
+  },
+  {
+    id: 'hide-treasure', emoji: '🗝️', title: '숨바꼭질 & 보물찾기', from: 'tip',
+    line: '쪽지 보물을 숨기고 찾기. 보물은 서로에게 주는 말.',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'half'],
+    mood: ['active', 'silly'], with: ['people', 'pet'], group: ['two', 'many'],
+    prep: ['쪽지 10장', '작은 간식'],
+    steps: [
+      '각자 쪽지 5장에 상대에게 주는 말이나 소원권을 써요.',
+      '집이나 공원 한 구역에 숨기고, 서로 찾아요.',
+      '마지막엔 숨바꼭질 한 판! 술래가 찾으면 쪽지를 읽어 줘요.',
+    ],
+  },
+  {
+    id: 'talent-swap', emoji: '🧑‍🏫', title: '개인기 나눔 센터', from: 'tip',
+    line: '"이건 내가 잘 알려 줄 수 있어!" 비결 하나씩 가르쳐 주기.',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'half'],
+    mood: ['talk', 'silly'], with: ['people'], group: ['two', 'many'],
+    prep: ['내 개인기에 필요한 준비물'],
+    steps: [
+      '각자 남에게 알려 줄 수 있는 개인기를 하나 정해요. 휘파람, 계란말이, 종이학…',
+      '15분씩 선생님이 되어 가르쳐요.',
+      '배운 개인기로 발표회! 수료증도 손으로 써 줘요.',
+    ],
+  },
+  {
+    id: 'book-letter', emoji: '📖', title: '책 뜯어서 건네는 편지', from: 'tip',
+    line: '헌책 한 쪽을 뜯어, 마음에 드는 문장에 동그라미 쳐서 편지로.',
+    place: 'any', weather: ALL, cost: 1, time: ['short'],
+    mood: ['calm', 'talk'], with: ['people'], group: ['two', 'many'],
+    prep: ['헌책방에서 산 책 한 권', '색연필'],
+    steps: [
+      '헌책방에서 서로에게 줄 책을 한 권씩 골라요.',
+      '하고 싶은 말이 담긴 쪽을 뜯어, 문장에 동그라미를 쳐요.',
+      '여백에 한마디를 더 써서 건네요.',
+    ],
+  },
+  {
+    id: 'dream-talk', emoji: '🌙', title: '꿈 이야기로 만들기', from: 'tip',
+    line: '간밤의 꿈으로 이야기도, 그림도, 음식도 만들어요.',
+    place: 'any', weather: ALL, cost: 0, time: ['short', 'night'],
+    mood: ['talk', 'silly'], with: ['people', 'doll'], group: ['two', 'many'],
+    prep: ['꿈 메모', '종이와 색연필'],
+    steps: [
+      '최근 꾼 꿈을 기억나는 대로 이야기해요. 해파리 꿈, 이상한 꿈 다 좋아요.',
+      '두 꿈을 섞어 짧은 이야기를 지어요.',
+      '그 이야기의 포스터를 그리거나, 꿈에 나온 음식을 먹으러 가요.',
+    ],
+  },
+  {
+    id: 'tidy-memories', emoji: '🗃️', title: '정리하다 추억 여행', from: 'tip',
+    line: '청소만 하면 추억에 잠기는 너를 위해. 1시간 정리 + 1시간 이야기.',
+    place: 'home', weather: ALL, cost: 0, time: ['half'],
+    mood: ['calm', 'talk'], with: ['people'], group: ['two'],
+    prep: ['정리할 서랍이나 상자', '추억 정리 노트'],
+    steps: [
+      '1시간 동안 각자 서랍 하나씩 정리해요.',
+      '정리하다 나온 물건과 이야기를 추억 정리 노트에 적어요.',
+      '남은 1시간은 노트를 보며 그 이야기를 나눠요.',
+    ],
+  },
+  {
+    id: 'fridge-clear', emoji: '🥛', title: '냉장고 털이 요리', from: 'tip',
+    line: '유통기한 임박 재료로 만드는 즉흥 요리.',
+    place: 'home', weather: ALL, cost: 0, time: ['short', 'night'],
+    mood: ['silly', 'calm'], with: ['people'], group: ['two', 'many'],
+    prep: ['냉장고 속 남은 재료'],
+    steps: [
+      '냉장고에서 빨리 먹어야 하는 재료를 다 꺼내요.',
+      '레시피 검색 없이, 재료 3개 이상 들어간 요리를 만들어요.',
+      '요리 이름을 붙이고 별점을 매겨요.',
+    ],
+  },
+  {
+    id: 'fake-glasses', emoji: '🤓', title: '가짜 안경 쓰고 속마음 토크', from: 'tip',
+    line: '알 없는 안경을 쓰면 다른 사람이 된 것처럼 솔직해져요.',
+    place: 'any', weather: ALL, cost: 1, time: ['short', 'night'],
+    mood: ['talk', 'silly'], with: ['people'], group: ['two', 'many'],
+    prep: ['알 없는 안경 (생활용품점)'],
+    steps: [
+      '각자 가장 안 어울리는 안경을 골라 써요.',
+      '안경을 쓴 동안은 "숨겨 둔 하고 싶은 것"을 말해도 되는 시간.',
+      '안경을 벗으면 다시 평소의 나로!',
+    ],
+  },
+
   // ── 반려동물 · 반려식물 · 애착 인형과 함께 놀거리 더 ─────────
   {
     id: 'nosework', emoji: '🦴', title: '노즈워크 담요 만들기',
     line: '헌 옷을 묶어 우리 강아지 간식 찾기 놀이판을.',
     place: 'home', weather: ALL, cost: 0, time: ['short', 'half'],
-    mood: ['calm', 'silly'], with: ['pet', 'people'], group: ['solo', 'two'],
+    mood: ['calm', 'silly'], with: ['pet'], group: ['solo', 'two'],
     prep: ['헌 티셔츠', '가위', '간식'],
     steps: [
       '헌 옷을 길게 잘라 매트에 매듭으로 묶어요.',
@@ -856,7 +1050,7 @@ export const ACTIVITIES = [
     id: 'seed-sowing', emoji: '🌰', title: '씨앗 심고 관찰 일기',
     line: '작은 컵에 씨앗을 심고 싹 트는 날을 기다리기.',
     place: 'home', weather: ALL, cost: 1, time: ['short'],
-    mood: ['calm'], with: ['plant', 'people'], group: ['solo', 'two', 'many'],
+    mood: ['calm'], with: ['plant'], group: ['solo', 'two', 'many'],
     prep: ['씨앗', '종이컵', '흙', '관찰 일기장'],
     steps: [
       '각자 다른 씨앗을 골라 심어요.',
@@ -868,12 +1062,12 @@ export const ACTIVITIES = [
     id: 'puppet-show', emoji: '🎪', title: '인형극 공연',
     line: '애착 인형이 주인공인 5분짜리 연극.',
     place: 'home', weather: ALL, cost: 0, time: ['short', 'night'],
-    mood: ['silly'], with: ['doll', 'people'], group: ['solo', 'two', 'many'],
+    mood: ['silly'], with: ['doll'], group: ['solo', 'two', 'many'],
     prep: ['인형', '상자로 만든 무대'],
     steps: [
       '상자를 오려 무대를 만들어요.',
       '인형마다 목소리와 성격을 정해요.',
-      '우리 이야기를 각색한 5분짜리 공연! 관객은 반려동물이어도 OK.',
+      '인형과 함께한 하루를 각색한 5분짜리 공연!',
     ],
   },
 
@@ -894,10 +1088,10 @@ export const ACTIVITIES = [
     id: 'pet-portrait', emoji: '🎨', title: '반려동물 초상화',
     line: '가만히 있지 않는 모델을 그리는 즐거움.',
     place: 'home', weather: ALL, cost: 0, time: ['short'],
-    mood: ['calm', 'silly'], with: ['pet', 'people'], group: ['solo', 'two'],
+    mood: ['calm', 'silly'], with: ['pet'], group: ['solo', 'two'],
     prep: ['종이', '크레파스'],
     steps: [
-      '각자 반려동물(또는 서로)을 그려요.',
+      '반려동물을 모델로 세워 그려요. 여럿이면 각자 그려 비교!',
       '자는 모습, 밥 먹는 모습, 이상한 자세 중 하나를 골라요.',
       '완성작에 제목을 붙여 냉장고 갤러리에 전시!',
     ],
@@ -906,7 +1100,7 @@ export const ACTIVITIES = [
     id: 'plant-repot', emoji: '🪴', title: '분갈이 데이트',
     line: '화원에서 새 화분을 고르고 함께 이사시켜 줘요.',
     place: 'any', weather: ALL, cost: 1, time: ['short', 'half'],
-    mood: ['calm'], with: ['plant', 'people'], group: ['solo', 'two'],
+    mood: ['calm'], with: ['plant'], group: ['solo', 'two'],
     prep: ['새 화분', '흙', '신문지'],
     steps: [
       '화원에서 식물에게 어울리는 화분을 골라요.',
@@ -954,7 +1148,7 @@ export const ACTIVITIES = [
     id: 'doll-clothes', emoji: '🧵', title: '인형 옷 만들기',
     line: '안 입는 양말과 천 조각으로 애착 인형에게 새 옷을.',
     place: 'home', weather: ALL, cost: 1, time: ['short', 'half', 'night'],
-    mood: ['calm'], with: ['doll', 'people'], group: ['solo', 'two', 'many'],
+    mood: ['calm'], with: ['doll'], group: ['solo', 'two', 'many'],
     prep: ['안 신는 양말', '천 조각', '바늘과 실'],
     steps: [
       '양말 목 부분을 잘라 인형 크기에 맞춰요.',
@@ -1045,7 +1239,7 @@ export const ACTIVITIES = [
     steps: [
       '산책하며 솔방울과 나뭇가지를 주워요.',
       '펠트와 리본으로 꾸며 장식을 만들어요.',
-      '반려식물이나 창문에 걸고, 서로의 장식에 상을 줘요.',
+      '창문이나 가방에 걸고, 서로의 장식에 상을 줘요.',
     ],
   },
 ];

@@ -305,6 +305,26 @@ main {
   border: 2px dashed var(--ink);
   border-radius: 12px;
 }
+.twist {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-0.6deg);
+}
+.twist__label { font-weight: var(--w-title); font-size: 14px; }
+.twist__text { margin: 2px 0 6px; font-weight: var(--w-bold); }
+.twist__again {
+  font: inherit;
+  font-size: 14px;
+  padding: 2px 10px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
 .notice {
   margin: 0 0 14px;
   padding: 10px 14px;

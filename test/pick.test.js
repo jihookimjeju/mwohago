@@ -5,6 +5,7 @@ import {
 } from '../js/pick.js';
 import { ACTIVITIES } from '../js/activities.js';
 import { WHO, FIELDS } from '../js/options.js';
+import { twistsFor, pickTwist } from '../js/twists.js';
 
 const act = {
   id: 'x', place: 'out', weather: ['sun'], cost: 1, time: ['short'],
@@ -93,6 +94,38 @@ test('누구랑 칸 하나하나에 놀거리가 충분하다(5개 이상)', () 
     const n = ACTIVITIES.filter((a) => matches(a, { who: w.who })).length;
     assert.ok(n >= 5, `${w.label}: ${n}`);
   }
+});
+
+test('사람끼리 고르면 반려동물·식물·인형이 주인공인 놀이는 안 나온다', () => {
+  const people = ACTIVITIES.filter((a) => matches(a, { who: 'people' }));
+  for (const a of people) {
+    const text = [a.title, a.line, ...a.steps, ...a.prep, a.rule ?? ''].join(' ');
+    assert.ok(!/반려|애착 인형|화분|노즈워크/.test(text), `${a.id}: ${text.match(/반려|애착 인형|화분|노즈워크/)}`);
+  }
+});
+
+test('곁들이 미션: 고른 상대에 맞는 것만, 놀이와 겹치는 건 빼고', () => {
+  const silence = ACTIVITIES.find((a) => a.id === 'silence');
+  const forPeople = twistsFor(silence, { who: 'people' });
+  assert.ok(forPeople.length >= 5);
+  assert.ok(forPeople.every((t) => t.with.includes('people')));
+  assert.ok(!forPeople.some((t) => t.id === 'silent-30'));
+  const homeAct = { ...silence, id: 'x', place: 'home' };
+  assert.ok(!twistsFor(homeAct, { who: 'people' }).some((t) => t.place === 'out'));
+  assert.ok(twistsFor(homeAct, { who: 'pet' }).every((t) => t.with.includes('pet')));
+});
+
+test('모든 놀이 × 모든 상대 조합에 곁들이 미션이 있다', () => {
+  for (const a of ACTIVITIES) {
+    for (const who of a.with) assert.ok(pickTwist(a, { who }), `${a.id} / ${who}`);
+  }
+});
+
+test('다른 미션 버튼은 방금 나온 걸 빼고 뽑는다', () => {
+  const act = ACTIVITIES.find((a) => a.id === 'film-roll');
+  const first = pickTwist(act, { who: 'people' }, () => 0);
+  const second = pickTwist(act, { who: 'people' }, () => 0, [first.id]);
+  assert.notEqual(first.id, second.id);
 });
 
 test('이달의 유행 놀이가 5개 이상 표시되어 있다', () => {
